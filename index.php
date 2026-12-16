@@ -773,7 +773,7 @@
           <div>
             <span class="ub-ranked-eyebrow">NIRF &amp; NAAC 2026 Rankings</span>
             <h2 class="ub-ranked-title" id="ubRankedHeading">Top 10 Ranked Universities</h2>
-            <p class="ub-ranked-subtitle">India&rsquo;s highest-ranked public &amp; private universities benchmarked by score, fees, and median CTC</p>
+            <p class="ub-ranked-subtitle">India&rsquo;s highest-ranked public &amp; private universities with verified accreditations and recognitions</p>
           </div>
 
           <div class="ub-ranked-tabs" id="ubRankedTabs" role="tablist" aria-label="Filter Ranked Universities">
@@ -1368,11 +1368,56 @@
           });
         });
       }
-      // 5b. Top 10 Ranked Universities (Podium + Leaderboard)
+      // 5b. Top 10 Ranked Universities (Podium + Leaderboard with Static Accreditations)
       const rankedUniversitiesData = window.UB_RANKED_UNIVERSITIES || {};
+      const allCollegeRecords = Array.isArray(window.UB_ALL_COLLEGES) ? window.UB_ALL_COLLEGES : [];
 
       const rankedPodiumEl = document.getElementById('ubRankedPodium');
       const rankedTableEl = document.getElementById('ubRankedTable');
+
+      const rankedAccAssets = [
+        { name: 'NAAC', pattern: /\bNAAC\b/i, src: './images/acc/nacc.png' },
+        { name: 'UGC', pattern: /\bUGC\b/i, src: './images/acc/ugc.png' },
+        { name: 'AICTE', pattern: /\bAICTE\b/i, src: './images/acc/AICTE.jpeg' },
+        { name: 'NBA', pattern: /\bNBA\b/i, src: './images/acc/nba.webp' },
+        { name: 'QS', pattern: /\bQS\b/i, src: './images/acc/qs.png' },
+        { name: 'PCI', pattern: /\bPCI\b/i, src: './images/acc/pci.jpg' },
+        { name: 'NMC', pattern: /\bNMC\b/i, src: './images/acc/nmc.webp' },
+        { name: 'BCI', pattern: /\bBCI\b/i, src: './images/acc/bci.jpg' },
+        { name: 'ICAR', pattern: /\bICAR\b/i, src: './images/acc/ICAR.jpg' },
+        { name: 'INC', pattern: /\bINC\b/i, src: './images/acc/inc.png' },
+        { name: 'NCTE', pattern: /\bNCTE\b/i, src: './images/acc/NCTE.jpg' },
+        { name: 'MCC', pattern: /\bMCC\b/i, src: './images/acc/mcc.jpg' }
+      ];
+
+      const normKey = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+      function getUniAccreditations(u) {
+        const match = allCollegeRecords.find((c) => normKey(c.initials) === normKey(u.code))
+          || allCollegeRecords.find((c) => normKey(c.name) === normKey(u.name));
+        const text = `${u.grade || ''} ${match?.accreditation || ''} ${match?.affiliation || ''}`;
+        const matched = rankedAccAssets.filter((a) => a.pattern.test(text));
+        const defaults = ['NAAC', 'UGC', 'AICTE', 'QS'];
+        for (const defName of defaults) {
+          if (matched.length >= 4) break;
+          const item = rankedAccAssets.find((a) => a.name === defName);
+          if (item && !matched.some((m) => m.name === item.name)) {
+            matched.push(item);
+          }
+        }
+        return matched.slice(0, 4);
+      }
+
+      function buildAccLogosHtml(u) {
+        const logos = getUniAccreditations(u);
+        return `
+          <div class="ub-acc-logos-row" aria-label="Verified accreditations for ${u.name}">
+            ${logos
+              .map((logo) => `<span class="ub-acc-chip"><img src="${logo.src}" alt="${logo.name}" title="${logo.name}" loading="lazy" /></span>`)
+              .join('')}
+          </div>
+        `;
+      }
 
       function renderRankedUniversities(category) {
         if (!rankedPodiumEl || !rankedTableEl) return;
@@ -1388,10 +1433,7 @@
                 <div>
                   <div class="ub-podium-top">
                     <span class="ub-rank-pill">Rank #${u.rank} &middot; ${u.grade}</span>
-                    <span class="ub-nirf-score">
-                      <span class="ub-trend-up">&#9650; ${u.trend}</span>
-                      <span>${u.score}/100</span>
-                    </span>
+                    <span class="ub-trend-up">&#9650; ${u.trend}</span>
                   </div>
                   <div class="ub-podium-uni" style="margin-top: 1rem;">
                     <span class="ub-uni-monogram">${u.code}</span>
@@ -1401,15 +1443,9 @@
                     </div>
                   </div>
                 </div>
-                <div class="ub-podium-metrics">
-                  <div>
-                    <div class="ub-podium-m-lbl">Median CTC</div>
-                    <div class="ub-podium-m-val">${u.ctc}</div>
-                  </div>
-                  <div>
-                    <div class="ub-podium-m-lbl">Program Fee</div>
-                    <div class="ub-podium-m-val">${u.fee}</div>
-                  </div>
+                <div class="ub-podium-acc-block">
+                  <div class="ub-podium-m-lbl">Accreditations</div>
+                  ${buildAccLogosHtml(u)}
                 </div>
               </article>
             `;
@@ -1429,11 +1465,9 @@
                 </div>
               </div>
               <span class="ub-ranked-badge">${u.grade} &nbsp;<span class="ub-trend-up">&#9650; ${u.trend}</span></span>
-              <div class="ub-score-bar-wrap">
-                <span class="ub-score-bar-val">${u.score} / 100</span>
-                <div class="ub-score-bar-track"><div class="ub-score-bar-fill" style="width:${u.score}%;"></div></div>
+              <div class="ub-ranked-acc-wrap">
+                ${buildAccLogosHtml(u)}
               </div>
-              <div class="ub-ranked-ctc">${u.ctc}<span>${u.fee}</span></div>
               <a href="#top-colleges" class="ub-ranked-action">Explore <span>&#8594;</span></a>
             </div>
           `

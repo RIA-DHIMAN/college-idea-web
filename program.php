@@ -74,23 +74,23 @@
             <h2 class="ub-sidebar-title" id="ubProgSideTitle">Program Name</h2>
             <p class="ub-sidebar-sub" id="ubProgSideSub">Subtitle &middot; Level</p>
 
-            <div class="ub-sidebar-mini-stats">
-              <div class="ub-sidebar-mini-stat">
-                <div class="ub-sidebar-mini-lbl">Starting Fee</div>
-                <div class="ub-sidebar-mini-val" id="ubProgSideFee">-</div>
+            <div class="ub-sidebar-unis-card" aria-label="Top Campuses Offering This Program">
+              <div class="ub-sidebar-map-head">
+                <div class="ub-sidebar-map-title">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 21h18" />
+                    <path d="M5 21V7l8-4v18" />
+                    <path d="M19 21V11l-6-4" />
+                  </svg>
+                  <span>Top Campuses</span>
+                </div>
+                <a href="#prog-universities" class="ub-sidebar-map-link">
+                  <span>View All</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
               </div>
-              <div class="ub-sidebar-mini-stat">
-                <div class="ub-sidebar-mini-lbl">Duration</div>
-                <div class="ub-sidebar-mini-val" id="ubProgSideDur">-</div>
-              </div>
-              <div class="ub-sidebar-mini-stat">
-                <div class="ub-sidebar-mini-lbl">Avg Salary</div>
-                <div class="ub-sidebar-mini-val" id="ubProgSideSalary">-</div>
-              </div>
-              <div class="ub-sidebar-mini-stat">
-                <div class="ub-sidebar-mini-lbl">EMI From</div>
-                <div class="ub-sidebar-mini-val" id="ubProgSideEmi">-</div>
-              </div>
+              <div class="ub-sidebar-unis-grid" id="ubProgSideUnisGrid"></div>
+              <p class="ub-sidebar-map-footer" id="ubProgSideUnisNote">Verified accredited institutions</p>
             </div>
 
             <div class="ub-sidebar-icon-bar" aria-label="Quick program actions">
@@ -523,10 +523,23 @@
       setText('ubProgSideAccred', prog.accreditation);
       setText('ubProgSideTitle', prog.title);
       setText('ubProgSideSub', `${prog.subtitle} · ${prog.levelLabel}`);
-      setText('ubProgSideFee', prog.fee);
-      setText('ubProgSideDur', prog.duration);
-      setText('ubProgSideSalary', prog.avgSalary);
-      setText('ubProgSideEmi', prog.emiStarting);
+      const matchingUnis = allColleges.filter((c) => c.stream === prog.streamTarget);
+      const sideUnisGrid = document.getElementById('ubProgSideUnisGrid');
+      const sideCampusList = (matchingUnis.length ? matchingUnis : allColleges).slice(0, 3);
+      if (sideUnisGrid && sideCampusList.length) {
+        sideUnisGrid.innerHTML = sideCampusList
+          .map(
+            (u) => `
+            <a href="./university.php?id=${u.id}" class="ub-sidebar-uni-thumb" title="${u.name}">
+              <img src="${u.image}" alt="${u.name}" loading="lazy" />
+              <span class="ub-sidebar-uni-scrim" aria-hidden="true"></span>
+              <span class="ub-sidebar-uni-code">${u.initials}</span>
+            </a>
+          `
+          )
+          .join('');
+      }
+      setText('ubProgSideUnisNote', `${prog.collegesCount} · ${prog.streamTarget} Stream`);
 
       // 1. Overview
       const overviewImg = document.getElementById('ubProgOverviewImg');
@@ -578,7 +591,6 @@
       }
 
       // 3. Career Scope (Image-Backed Showcase)
-      const matchingUnis = allColleges.filter((c) => c.stream === prog.streamTarget);
       const scopeBg = document.getElementById('ubProgScopeBg');
       if (scopeBg) {
         scopeBg.src = (matchingUnis[0] && matchingUnis[0].image) || prog.image;

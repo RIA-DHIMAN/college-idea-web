@@ -47,6 +47,8 @@
                       <a href="./about.php"${pageType === 'about' ? ' class="is-current"' : ''}><strong>About College Idea</strong><small>How we help students explore</small><span class="ub-discover-link-arrow">&#8599;</span></a>
                       <a href="./contact.php#ubContactEnquiryForm"><strong>Talk to an advisor</strong><small>Get help with your next step</small><span class="ub-discover-link-arrow">&#8599;</span></a>
                       <a href="./contact.php"${pageType === 'contact' ? ' class="is-current"' : ''}><strong>Contact</strong><small>Email, phone, and enquiry form</small><span class="ub-discover-link-arrow">&#8599;</span></a>
+                      <a href="./login.php"${pageType === 'login' ? ' class="is-current"' : ''}><strong>Student Login</strong><small>Access saved shortlists &amp; comparisons</small><span class="ub-discover-link-arrow">&#8599;</span></a>
+                      <a href="./signup.php"${pageType === 'signup' ? ' class="is-current"' : ''}><strong>Create Account</strong><small>Free signup for 2026 admission alerts</small><span class="ub-discover-link-arrow">&#8599;</span></a>
                       <a href="./privacy.php"${pageType === 'privacy' ? ' class="is-current"' : ''}><strong>Privacy Policy</strong><small>How submitted information is handled</small><span class="ub-discover-link-arrow">&#8599;</span></a>
                       <a href="./terms.php"${pageType === 'terms' ? ' class="is-current"' : ''}><strong>Terms and Conditions</strong><small>Terms for using the website</small><span class="ub-discover-link-arrow">&#8599;</span></a>
                     </div>
@@ -80,13 +82,15 @@
               </svg>
             </button>
 
-            <a href="./contact.php#ubContactEnquiryForm" class="ub-nav-cta">
+            <a href="./login.php" class="ub-nav-cta">
               <span>Sign up / Login</span>
               <span class="ub-nav-cta-arrow" aria-hidden="true">&#8594;</span>
             </a>
           </nav>
 
           <div class="ub-mobile-drawer" id="ubMobileDrawer">
+            <a href="./login.php"${pageType === 'login' ? ' class="is-active"' : ''}>Login</a>
+            <a href="./signup.php"${pageType === 'signup' ? ' class="is-active"' : ''}>Sign Up</a>
             <a href="./about.php"${pageType === 'about' ? ' class="is-active"' : ''}>About</a>
             <a href="./search.php"${pageType === 'search' ? ' class="is-active"' : ''}>Search</a>
             <a href="./universities.php"${pageType === 'universities' ? ' class="is-active"' : ''}>Universities</a>

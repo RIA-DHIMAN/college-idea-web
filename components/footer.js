@@ -107,6 +107,24 @@
         { label: 'Compare', href: './compare.php' }
       ],
       cta: { label: 'Email Us', href: 'mailto:hello@collegeidea.in' }
+    },
+    login: {
+      links: [
+        { label: 'Home', href: './index.php' },
+        { label: 'Sign Up', href: './signup.php' },
+        { label: 'Universities', href: './universities.php' },
+        { label: 'Programs', href: './programs.php' }
+      ],
+      cta: { label: 'Sign Up', href: './signup.php' }
+    },
+    signup: {
+      links: [
+        { label: 'Home', href: './index.php' },
+        { label: 'Login', href: './login.php' },
+        { label: 'Universities', href: './universities.php' },
+        { label: 'Programs', href: './programs.php' }
+      ],
+      cta: { label: 'Login', href: './login.php' }
     }
   };
   const activeDockConfig = dockConfigs[pageType] || dockConfigs.home;
@@ -349,14 +367,14 @@
             </svg>
           </a>
 
-          <a href="./contact.php#ubContactEnquiryForm" class="ub-fab-item" data-label="Sign in" aria-label="Sign in">
+          <a href="./signup.php" class="ub-fab-item" data-label="Sign up" aria-label="Sign up">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="8" r="4" />
               <path d="M5 21a7 7 0 0 1 14 0" />
             </svg>
           </a>
 
-          <a href="./contact.php#ubContactEnquiryForm" class="ub-fab-item" data-label="Login" aria-label="Login">
+          <a href="./login.php" class="ub-fab-item" data-label="Login" aria-label="Login">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
               <path d="M10 17l5-5-5-5" />
               <path d="M15 12H3" />
