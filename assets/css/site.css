@@ -10147,6 +10147,13 @@ body[data-ub-page="home"] #ubTopCollegesGrid .ub-uni-course-card .ub-course-foot
     grid-column: 1 / -1;
     padding-top: 0.2rem;
   }
+
+  .ub-ranked-action {
+    grid-column: 1 / -1;
+    justify-self: start;
+    white-space: nowrap;
+    padding: 0.44rem 0.95rem;
+  }
 }
 
 /* =========================================
@@ -10780,5 +10787,209 @@ body.ub-auth-standalone-body {
 
   .ub-auth2-two-col {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Hero scroll-zoom: hide text overlays & crimson scrim so only the video plays when zoomed */
+body[data-ub-page="home"] .ub-hero-stage .ub-stage-content,
+body[data-ub-page="home"] .ub-hero-stage .ub-stage-bottom {
+  opacity: clamp(0, calc(1 - var(--ub-zoom, 0) * 1.4), 1);
+  transition: opacity 0.12s linear;
+  will-change: opacity;
+}
+
+body[data-ub-page="home"] .ub-hero-stage.is-video-only .ub-stage-content,
+body[data-ub-page="home"] .ub-hero-stage.is-video-only .ub-stage-bottom {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+body[data-ub-page="home"] .ub-hero-stage .ub-stage-lighting {
+  opacity: calc(1 - var(--ub-zoom, 0));
+  will-change: opacity;
+}
+
+body[data-ub-page="home"] .ub-hero-stage .ub-stage-video {
+  filter: brightness(calc(0.68 + var(--ub-zoom, 0) * 0.28)) contrast(1.06) saturate(1.05);
+}
+
+/* Home page card sections: horizontal scroll-snap carousel on mobile view only */
+.ub-mobile-carousel-nav {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  body[data-ub-page="home"] .ub-logo-strip {
+    padding: 0;
+  }
+
+  body[data-ub-page="home"] .ub-hero-stage {
+    min-height: 410px;
+    padding: 1.75rem 0.45rem 1.85rem;
+  }
+
+  body[data-ub-page="home"] .ub-stage-bottom {
+    padding-top: 2.5rem;
+  }
+
+  body[data-ub-page="home"] .ub-hero-desc {
+    margin-bottom: 1.15rem;
+  }
+
+  body[data-ub-page="home"] .ub-cta-group {
+    gap: 0.75rem;
+  }
+
+  body[data-ub-page="home"] .ub-explore-section,
+  body[data-ub-page="home"] .ub-courses-section,
+  body[data-ub-page="home"] .ub-top-colleges-section,
+  body[data-ub-page="home"] .ub-ranked-section,
+  body[data-ub-page="home"] .ub-locations-section,
+  body[data-ub-page="home"] .ub-testimonials-section {
+    padding: 1.75rem 0 !important;
+  }
+
+  body[data-ub-page="home"] .ub-parallax-break {
+    padding: 1.35rem 0 !important;
+  }
+
+  body[data-ub-page="home"] .ub-tc-header,
+  body[data-ub-page="home"] .ub-courses-header,
+  body[data-ub-page="home"] .ub-explore-header,
+  body[data-ub-page="home"] .ub-ranked-header,
+  body[data-ub-page="home"] .ub-loc-header,
+  body[data-ub-page="home"] .ub-testi-header {
+    margin-bottom: 0.9rem !important;
+  }
+
+  body[data-ub-page="home"] .ub-chip-bar {
+    margin-bottom: 0.9rem;
+  }
+
+  body[data-ub-page="home"] #ubExploreGrid,
+  body[data-ub-page="home"] #ubCoursesGrid,
+  body[data-ub-page="home"] #ubTopCollegesGrid.ub-home-college-grid,
+  body[data-ub-page="home"] #ubRankedPodium,
+  body[data-ub-page="home"] #ubLocationsGrid {
+    display: flex !important;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0.85rem !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scroll-padding-inline: 1rem;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-inline: -1rem;
+    padding: 0.25rem 1rem 0.55rem;
+  }
+
+  body[data-ub-page="home"] #ubExploreGrid::-webkit-scrollbar,
+  body[data-ub-page="home"] #ubCoursesGrid::-webkit-scrollbar,
+  body[data-ub-page="home"] #ubTopCollegesGrid.ub-home-college-grid::-webkit-scrollbar,
+  body[data-ub-page="home"] #ubRankedPodium::-webkit-scrollbar,
+  body[data-ub-page="home"] #ubLocationsGrid::-webkit-scrollbar {
+    display: none;
+  }
+
+  body[data-ub-page="home"] #ubExploreGrid > .ub-explore-item {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 min(260px, 78vw);
+    align-self: stretch;
+    height: auto;
+    scroll-snap-align: start;
+  }
+
+  body[data-ub-page="home"] #ubExploreGrid .ub-stream-card {
+    flex: 1 1 auto;
+    height: auto !important;
+    min-height: 250px;
+  }
+
+  body[data-ub-page="home"] #ubCoursesGrid > .ub-course-card {
+    flex: 0 0 min(295px, 82vw);
+    align-self: stretch;
+    height: auto !important;
+    scroll-snap-align: start;
+  }
+
+  body[data-ub-page="home"] #ubTopCollegesGrid.ub-home-college-grid > .ub-home-college-item {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 min(300px, 82vw);
+    align-self: stretch;
+    height: auto;
+    scroll-snap-align: start;
+  }
+
+  body[data-ub-page="home"] #ubTopCollegesGrid .ub-uni-course-card {
+    flex: 1 1 auto;
+    height: auto !important;
+    min-height: 370px;
+  }
+
+  body[data-ub-page="home"] #ubRankedPodium > .ub-podium-card {
+    flex: 0 0 min(300px, 84vw);
+    align-self: stretch;
+    height: auto !important;
+    min-height: 0 !important;
+    scroll-snap-align: start;
+  }
+
+  body[data-ub-page="home"] #ubLocationsGrid > div {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 min(215px, 60vw);
+    align-self: stretch;
+    height: auto;
+    scroll-snap-align: start;
+  }
+
+  body[data-ub-page="home"] #ubLocationsGrid .ub-city-card {
+    flex: 1 1 auto;
+    height: auto !important;
+    aspect-ratio: 4 / 3;
+  }
+
+  body[data-ub-page="home"] .ub-mobile-carousel-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.45rem;
+    margin-top: 0.35rem;
+  }
+
+  body[data-ub-page="home"] .ub-mobile-carousel-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    border: 1px solid rgba(17, 17, 17, 0.14);
+    background-color: var(--ub-white);
+    color: var(--ub-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(17, 17, 17, 0.06);
+    transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, opacity 0.18s ease;
+  }
+
+  body[data-ub-page="home"] .ub-mobile-carousel-btn:hover:not(:disabled),
+  body[data-ub-page="home"] .ub-mobile-carousel-btn:active:not(:disabled) {
+    border-color: var(--ub-red);
+    background-color: var(--ub-red);
+    color: var(--ub-white);
+  }
+
+  body[data-ub-page="home"] .ub-mobile-carousel-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+    box-shadow: none;
   }
 }

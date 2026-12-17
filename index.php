@@ -987,6 +987,7 @@
           }
 
           heroStage.style.setProperty('--ub-zoom', currentZoom.toFixed(4));
+          heroStage.classList.toggle('is-video-only', currentZoom >= 0.72);
 
           if (heroVideo && currentZoom > 0.04 && heroVideo.paused) {
             heroVideo.play().catch(() => {});
@@ -1685,6 +1686,76 @@
       renderTopColleges('Management');
       renderLocations();
       renderRankedUniversities('Overall');
+
+      function initHomeMobileCarousels() {
+        const carouselIds = [
+          { id: 'ubExploreGrid', label: 'Explore your Future' },
+          { id: 'ubCoursesGrid', label: 'Featured Courses' },
+          { id: 'ubTopCollegesGrid', label: 'Top Colleges' },
+          { id: 'ubRankedPodium', label: 'Top 10 Ranked Universities' },
+          { id: 'ubLocationsGrid', label: 'Top Study Locations' }
+        ];
+
+        const chevronPrev =
+          '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>';
+        const chevronNext =
+          '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>';
+
+        carouselIds.forEach(({ id, label }) => {
+          const track = document.getElementById(id);
+          if (!track || !track.parentNode) return;
+
+          const nav = document.createElement('div');
+          nav.className = 'ub-mobile-carousel-nav';
+          nav.setAttribute('aria-label', `${label} carousel controls`);
+
+          const prevBtn = document.createElement('button');
+          prevBtn.type = 'button';
+          prevBtn.className = 'ub-mobile-carousel-btn';
+          prevBtn.setAttribute('aria-label', `Previous ${label}`);
+          prevBtn.innerHTML = chevronPrev;
+
+          const nextBtn = document.createElement('button');
+          nextBtn.type = 'button';
+          nextBtn.className = 'ub-mobile-carousel-btn';
+          nextBtn.setAttribute('aria-label', `Next ${label}`);
+          nextBtn.innerHTML = chevronNext;
+
+          nav.appendChild(prevBtn);
+          nav.appendChild(nextBtn);
+          track.insertAdjacentElement('afterend', nav);
+
+          const updateButtons = () => {
+            const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+            const hasOverflow = maxScroll > 4;
+            nav.style.display = hasOverflow ? '' : 'none';
+            prevBtn.disabled = track.scrollLeft <= 2;
+            nextBtn.disabled = track.scrollLeft >= maxScroll - 2;
+          };
+
+          const scrollByCard = (dir) => {
+            const firstCard = track.firstElementChild;
+            const styles = getComputedStyle(track);
+            const gap = parseFloat(styles.columnGap || styles.gap) || 14;
+            const step = firstCard ? firstCard.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
+            track.scrollBy({ left: dir * step, behavior: 'smooth' });
+          };
+
+          prevBtn.addEventListener('click', () => scrollByCard(-1));
+          nextBtn.addEventListener('click', () => scrollByCard(1));
+          track.addEventListener('scroll', updateButtons, { passive: true });
+          window.addEventListener('resize', updateButtons);
+
+          const observer = new MutationObserver(() => {
+            requestAnimationFrame(updateButtons);
+          });
+          observer.observe(track, { childList: true });
+
+          requestAnimationFrame(updateButtons);
+        });
+      }
+
+      initHomeMobileCarousels();
     });
   </script>
 </body>
